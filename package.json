@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:netlify": "npm run build && STORYBOOK_BASE=/storybook/ npm run build-storybook && cp -r storybook-static dist/storybook",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",

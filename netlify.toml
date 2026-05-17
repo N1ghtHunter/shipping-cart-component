@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+# Storybook lives at /storybook/ (static files in dist/storybook/)
+[[redirects]]
+  from = "/storybook"
+  to = "/storybook/"
+  status = 301
+
+# SPA fallback for the main app only (static /storybook/* files are served first)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
